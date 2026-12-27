@@ -16,5 +16,20 @@ jobs:
       - run: |
           mkdir _site
           unzip -o '*.zip' -d _site
+          python3 - <<'PY'
+          import re, pathlib
+          c = pathlib.Path('firebase-config.js')
+          m = c.exists() and re.search(r'firebaseConfig\s*=\s*(\{.*?\})', c.read_text(), re.S)
+          if m:
+              for p in pathlib.Path('_site').rglob('*.html'):
+                  if p.name.startswith('._'):
+                      continue
+                  tag = '<script type="module">'
+                  add = '<script>window.SPOTTER_FIREBASE = ' + m[1] + '</script>\n'
+                  p.write_text(p.read_text().replace(tag, add + tag, 1))
+                  print('Firebase added to', p)
+          else:
+              print('No Firebase settings yet')
+          PY
       - uses: actions/upload-pages-artifact@v3
       - uses: actions/deploy-pages@v4
