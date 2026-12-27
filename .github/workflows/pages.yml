@@ -15,6 +15,6 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           mkdir _site
-          unzip -p spotter-cam.html.zip spotter-cam.html > _site/index.html
+          unzip spotter-cam2-website.zip -d _site
       - uses: actions/upload-pages-artifact@v3
       - uses: actions/deploy-pages@v4
