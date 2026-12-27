@@ -26,8 +26,9 @@ jobs:
                       continue
                   tag = '<script type="module">'
                   add = '<script>window.SPOTTER_FIREBASE = ' + m[1] + '</script>\n'
-                  p.write_text(p.read_text().replace(tag, add + tag, 1))
-                  print('Firebase added to', p)
+                  t, n = re.subn(r'window\.SPOTTER_FIREBASE\s*=\s*\{[^{}]*\}', lambda _: 'window.SPOTTER_FIREBASE = ' + m[1], p.read_text(), count=1)
+                  p.write_text(t if n else t.replace(tag, add + tag, 1))
+                  print('Firebase added to' if n or tag in t else 'WARNING: no place for Firebase in', p)
           else:
               print('No Firebase settings yet')
           PY
